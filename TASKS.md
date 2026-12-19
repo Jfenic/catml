@@ -1,5 +1,9 @@
 # Tasks
 
+### Documentación de agentes
+
+- [x] Sincronizar `AGENTS.md` con los registros CQRS, la gobernanza de herramientas, la preparación de datos y los controles de CI.
+
 Fuente del estado operativo y del backlog. Las guías y los planes enlazan aquí; no mantienen una segunda lista de tareas. Las fases V0.x son hitos de diseño; la versión del paquete se define en `src/automl/__init__.py`.
 
 ### Track P0 — Auditoría Externa de Gobernanza de Agentes (2026-10-28)

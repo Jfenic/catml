@@ -1,5 +1,9 @@
 # Progress
 
+### Agent instructions (2026-12-19)
+
+- Removed duplicate milestone labels from `AGENTS.md`. Documented feature registries, structured command results, governed tool execution, fold-safe preparation and CI checks.
+
 ### External Audit Resolution — LLM Agent Governance & Tool Hardening (P0) (2026-10-28)
 
 - **Audit Items Resolved & Validated (5/5 P0 Fixes)**:
