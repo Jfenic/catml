@@ -1,5 +1,10 @@
 # Progress
 
+### CI compatibility (2026-12-20)
+
+- Updated L1 configuration and OpenML parsing after run 50526436706. Study B now filters before loading. The scientific stack is constrained only in the CI test job.
+- Verified all eleven cached Study A datasets on Python 3.11 with pandas 3.1.2 and scikit-learn 1.9.1. Run the real ARFF check with `CATML_TEST_OPENML=1 pytest tests/test_benchmark_pilot_1a.py -k blood_arff`. Full matrix verification pending on PR #131.
+
 ### Agent instructions (2026-12-19)
 
 - Removed duplicate milestone labels from `AGENTS.md`. Documented feature registries, structured command results, governed tool execution, fold-safe preparation and CI checks.

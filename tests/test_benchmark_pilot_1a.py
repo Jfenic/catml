@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,7 +23,50 @@ def test_protocol_is_frozen():
     assert "skipped_does_not_count_as_comparison: true" in text
 
 
-def test_load_pilot_trio():
+@pytest.fixture
+def local_benchmark_data(monkeypatch):
+    from benchmarks.frameworks import datasets
+
+    def local_openml(data_id, target):
+        return pd.DataFrame({"value": [1, 2], target: ["0", "1"]})
+
+    monkeypatch.setattr(datasets, "_load_openml", local_openml)
+    monkeypatch.setattr(
+        datasets, "_load_sklearn_california_housing",
+        lambda: pd.DataFrame({"value": [1, 2], "MedHouseVal": [1.5, 2.5]}),
+    )
+
+
+def test_openml_numeric_categories(monkeypatch):
+    from types import SimpleNamespace
+
+    from benchmarks.frameworks.datasets import _load_openml
+
+    def fetch(*, data_id, as_frame, parser):
+        assert (data_id, as_frame, parser) == (1464, True, "liac-arff")
+        frame = pd.DataFrame({"x": [2.5, 3.0], "Class": pd.Categorical(["1", "2"])})
+        return SimpleNamespace(frame=frame, target=frame["Class"])
+
+    monkeypatch.setattr("sklearn.datasets.fetch_openml", fetch)
+    frame = _load_openml(1464, "Class")
+    assert frame["Class"].dtype == object
+    assert frame["Class"].tolist() == ["1", "2"]
+    assert frame["x"].tolist() == [2.5, 3.0]
+
+
+@pytest.mark.skipif(
+    os.environ.get("CATML_TEST_OPENML") != "1",
+    reason="Set CATML_TEST_OPENML=1 to fetch the real OpenML ARFF",
+)
+def test_openml_blood_arff():
+    from benchmarks.frameworks.datasets import _load_openml
+
+    frame = _load_openml(1464, "Class")
+    assert set(frame["Class"]) == {"1", "2"}
+    assert pd.api.types.is_numeric_dtype(frame["V1"])
+
+
+def test_load_pilot_trio(local_benchmark_data):
     from benchmarks.frameworks.datasets import load_pilot_datasets
 
     datasets = load_pilot_datasets(study="pilot")
@@ -33,7 +78,7 @@ def test_load_pilot_trio():
     }
 
 
-def test_load_study_a_has_binary_multi_regression():
+def test_load_study_a_has_binary_multi_regression(local_benchmark_data):
     from benchmarks.frameworks.datasets import load_study_a_datasets
 
     datasets = load_study_a_datasets()
@@ -66,7 +111,7 @@ def test_external_score_rmse():
     assert "mae" in scores.secondary
 
 
-def test_study_a_dry_run_writes_artifacts(tmp_path: Path):
+def test_study_a_dry_run_writes_artifacts(tmp_path: Path, local_benchmark_data):
     from benchmarks.run import _campaign
 
     out = tmp_path / "v1"

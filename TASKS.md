@@ -1,5 +1,12 @@
 # Tasks
 
+### CI — Compatibilidad de dependencias (2026-12-20)
+
+- [x] Conservar la selección L1 con scikit-learn 1.7, 1.9 y 1.10.
+- [x] Leer categorías ARFF con liac-arff, filtrar antes de descargar y separar las pruebas locales de la integración con OpenML.
+- [x] Fijar NumPy, pandas, SciPy y scikit-learn por versión de Python en las pruebas de CI.
+- [ ] Verificar la matriz de Python 3.10–3.13 con cobertura ≥ 85 % en la PR #131.
+
 ### Documentación de agentes
 
 - [x] Sincronizar `AGENTS.md` con los registros CQRS, la gobernanza de herramientas, la preparación de datos y los controles de CI.

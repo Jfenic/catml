@@ -415,10 +415,9 @@ def _study_b_campaign(
     if dry_run:
         return _study_b_scaffold(dry_run=True, out_dir=out_dir)
 
-    datasets = load_pilot_datasets(study="A")
-    if dataset_filter:
-        wanted = set(dataset_filter)
-        datasets = [d for d in datasets if d.dataset_id in wanted]
+    datasets = load_pilot_datasets(
+        study="A", dataset_ids=set(dataset_filter) if dataset_filter else None
+    )
     if not datasets:
         raise SystemExit("No datasets selected for Study B")
 

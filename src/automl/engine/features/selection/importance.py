@@ -101,15 +101,17 @@ class L1Selector(FeatureSelectorPort):
             model.fit(X_scaled, y)
             coefs = np.abs(model.coef_)
         else:
-            # L1 penalty via liblinear
             model = LogisticRegression(
-                penalty="l1",
                 solver="liblinear",
                 C=1.0 / max(self.alpha, 1e-5),
-                l1_ratio=1.0,
                 random_state=context.random_seed,
                 max_iter=2000,
             )
+            # Before sklearn 1.8, l1_ratio alone leaves the default L2 penalty.
+            if model.get_params().get("penalty") == "l2":
+                model.set_params(penalty="l1")
+            else:
+                model.set_params(l1_ratio=1.0)
             model.fit(X_scaled, y)
             if model.coef_.ndim > 1:
                 coefs = np.mean(np.abs(model.coef_), axis=0)
