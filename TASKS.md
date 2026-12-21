@@ -1,5 +1,17 @@
 # Tasks
 
+### CI — Compatibilidad de dependencias (2026-12-21)
+
+- [x] Conservar la selección L1 con scikit-learn 1.7, 1.9 y 1.10.
+- [x] Leer categorías ARFF con liac-arff, filtrar antes de descargar y separar las pruebas locales de la integración con OpenML.
+- [x] Cubrir la selección L1 y las categorías numéricas con pruebas de regresión.
+- [x] Fijar NumPy, pandas, SciPy y scikit-learn por versión de Python en las pruebas de CI.
+- [x] Verificar la [matriz de la PR #131](https://github.com/Jfenic/catml/actions/runs/50700744156). Python 3.10–3.13 alcanzaron el 86,97 % de cobertura en cada versión, por encima del mínimo del 85 %.
+
+### Documentación de agentes
+
+- [x] Sincronizar `AGENTS.md` con los registros CQRS, la gobernanza de herramientas, la preparación de datos y los controles de CI.
+
 Fuente del estado operativo y del backlog. Las guías y los planes enlazan aquí; no mantienen una segunda lista de tareas. Las fases V0.x son hitos de diseño; la versión del paquete se define en `src/automl/__init__.py`.
 
 ### Track P0 — Auditoría Externa de Gobernanza de Agentes (2026-10-28)

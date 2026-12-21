@@ -58,7 +58,8 @@ def _load_sklearn_diabetes() -> pd.DataFrame:
 def _load_openml(data_id: int, target: str) -> pd.DataFrame:
     from sklearn.datasets import fetch_openml
 
-    bunch = fetch_openml(data_id=data_id, as_frame=True, parser="auto")
+    # Keep numeric-looking nominal labels as strings, as declared in the ARFF.
+    bunch = fetch_openml(data_id=data_id, as_frame=True, parser="liac-arff")
     frame = bunch.frame.copy()
     if target not in frame.columns and bunch.target is not None:
         # Prefer requested name; else use series name or 'target'
@@ -97,6 +98,7 @@ def load_pilot_datasets(
     *,
     only_active: bool = True,
     study: str | None = None,
+    dataset_ids: set[str] | None = None,
 ) -> list[PilotDataset]:
     """Load tabular datasets for pilot or Study A.
 
@@ -110,6 +112,8 @@ def load_pilot_datasets(
             if row.get("task") == "*" or row.get("source") == "fixture":
                 continue
             dataset_id = row["dataset_id"]
+            if dataset_ids is not None and dataset_id not in dataset_ids:
+                continue
             # Pilot mode: original trio only
             if study == "pilot" and dataset_id not in {
                 "sklearn_breast_cancer",

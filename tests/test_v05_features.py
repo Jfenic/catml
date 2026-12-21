@@ -120,10 +120,12 @@ def test_tree_importance_and_l1_selectors(sample_dataset_csv: str):
     assert len(tree_ranks) == 4
     assert sum(r.score for r in tree_ranks) > 0.0
 
-    l1_sel = L1Selector(alpha=0.01)
+    l1_sel = L1Selector(alpha=10.0)
     l1_sel.fit(context)
     l1_ranks = l1_sel.rank_features()
     assert len(l1_ranks) == 4
+    # L2 keeps small nonzero coefficients for these noise features.
+    assert {r.feature_name for r in l1_ranks if r.score > 0} == {"salary", "debt"}
 
 
 def test_correlation_and_variance_selectors(sample_dataset_csv: str):

@@ -1,5 +1,15 @@
 # Progress
 
+### CI compatibility (2026-12-21)
+
+- Fixed L1 configuration and OpenML parsing after [run 50526436706](https://github.com/Jfenic/catml/actions/runs/50526436706). Study B now filters before loading. The scientific stack is constrained only in the CI test job.
+- Verified all eleven cached Study A datasets on Python 3.11 with pandas 3.1.2 and scikit-learn 1.9.1. Run the real ARFF check with `CATML_TEST_OPENML=1 pytest tests/test_benchmark_pilot_1a.py -k blood_arff`.
+- All ten jobs passed on the [push](https://github.com/Jfenic/catml/actions/runs/50700740164) and [PR #131](https://github.com/Jfenic/catml/actions/runs/50700744156) at a73bad0. Each Python version passed 995 tests with one opt-in integration test skipped and 86.97% coverage.
+
+### Agent instructions (2026-12-19)
+
+- Removed duplicate milestone labels from `AGENTS.md`. Documented feature registries, structured command results, governed tool execution, fold-safe preparation and CI checks.
+
 ### External Audit Resolution — LLM Agent Governance & Tool Hardening (P0) (2026-10-28)
 
 - **Audit Items Resolved & Validated (5/5 P0 Fixes)**:
